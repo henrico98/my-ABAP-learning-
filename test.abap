@@ -1,0 +1,42 @@
+
+CLASS ZCL_OSVALDO DEFINITION.
+    PUBLIC
+    FINAL
+    CREATE PUBLIC.
+
+        PUBLIC SECTION.
+            INTERFACES if_oo_adt_classrun.
+        PROTECTED SECTION.
+        PRIVATE SECTION.
+
+ENDCLASS.
+
+CLASS ZCL_OSVALDO IMPLEMENTATION.
+    METHOD if_oo_adt_classrun~main.
+
+        DATA CONNECTION TYPE REF TO OSVALDO.
+        DATA CONNECTIONS TYPE TABLE OF REF TO OSVALDO.
+
+        CONNECTION = NEW OSVALDO(  ).
+
+        CONNECTION->A   =   '0.000'.
+        CONNECTION->B   =   '29.615'.
+
+        DATA(H)     = ( CONNECTION->A + CONNECTION->B ) / 100.
+        DATA(INDEX) = 1.
+        DATA(SUM)   = 0.
+
+    DO 100 TIMES.
+        CONNECTION->X_I = CONNECTION->A + H * INDEX.
+        CONNECTION->V_X = ( CONNECTION->X_I * CONNECTION->X_I ) + ( CONNECTION->X_I * 5 ) + 6. 
+        SUM = SUM + CONNECTION->V_X.
+        INDEX = INDEX + 1.
+    ENDDO.
+
+        DATA(AVERAGE) = SUM / INDEX.
+
+        OUT->WRITE( |Average Velocity > { AVERAGE } | ).
+
+        APPEND CONNECTION TO CONNECTIONS.
+    ENDMETHOD.
+ENDCLASS.
